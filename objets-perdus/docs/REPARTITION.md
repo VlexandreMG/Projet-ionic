@@ -51,6 +51,13 @@ Login / Register  →  Liste (/items)  ─┬─  Fiche (/items/:id)
 | A9 | Notification locale « Annonce publiée ✅ » | `services/notification.service.ts` | ⭐ |
 | | | **Total** | **15 ⭐** |
 
+**📚 Ce que A transmet à B :**
+- **Firebase Auth** : inscription, connexion, `onAuthStateChanged`
+- **Le guard du routeur** : bloquer une page si on n'est pas connecté
+- **Les formulaires Vue** : `v-model` et la validation
+- **Écrire dans Firestore** : `addItem()`, et ce que vérifient les règles de sécurité
+- **Les notifications locales**
+
 ### 👤 Personne B : « Voir, photo et Android »
 
 | # | Tâche | Fichiers | Charge |
@@ -64,6 +71,23 @@ Login / Register  →  Liste (/items)  ─┬─  Fiche (/items/:id)
 | B7 | Upload Cloudinary | `services/upload.service.ts` | ⭐⭐ |
 | B8 | Android Studio et JDK 21, `npx cap add android`, permissions caméra et notifications | — | ⭐⭐ |
 | | | **Total** | **16 ⭐** |
+
+**📚 Ce que B transmet à A :**
+- **Firestore en temps réel** : `onSnapshot` et le désabonnement
+- **Les props et composants** : comment `ItemCard` reçoit une annonce
+- **Les routes avec paramètre** : `/items/:id` et la lecture de l'id
+- **Les fonctions natives** : caméra et permissions Android
+- **Cloudinary** : envoyer un fichier à une API externe
+- **Android Studio** et la génération de l'APK
+
+### 🔄 Règles d'échange (pendant toute la phase 2)
+
+Le prof peut interroger **n'importe qui sur n'importe quelle partie**. Chacun doit donc comprendre le code de l'autre.
+
+1. **Une démo à chaque fonctionnalité terminée (10 min).** Celui qui a fini montre l'application et explique son code à l'autre.
+2. **Relire le code de l'autre avant de fusionner sa branche.** Si on ne comprend pas une ligne, on pose la question.
+3. **Faire les points de contact à deux**, en particulier le branchement de la caméra de B dans le formulaire de A.
+4. **Avant la soutenance, chacun explique la partie de l'autre.** Si on y arrive, on est prêts.
 
 ---
 

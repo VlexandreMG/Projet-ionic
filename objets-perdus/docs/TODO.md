@@ -40,8 +40,9 @@ On coche au fur et à mesure. Chaque étape doit être comprise avant de passer 
 ## Étape 2 : Les modèles (TypeScript)
 
 - [ ] Créer `src/types/user.ts` avec l'interface `AppUser`
-- [ ] Créer `src/types/item.ts` avec l'interface `Item` et les types `ItemType`, `ItemCategory`, `ItemStatus`
-- [ ] Comprendre `interface`, les unions (`'perdu' | 'trouve'`) et les champs optionnels (`?`)
+- [ ] Créer `src/types/item.ts` avec l'interface `Item` et le type `ItemCategory`
+- [ ] Comprendre `interface`, les unions (`'electronique' | 'papiers' | …`) et les champs optionnels (`?`)
+- [ ] Supprimer les onglets du modèle (`TabsPage`, `Tab1/2/3Page`, `ExploreContainer`) et préparer les routes vides `/login`, `/register`, `/items`, `/items/new`, `/items/:id`
 
 ---
 
@@ -71,7 +72,7 @@ On coche au fur et à mesure. Chaque étape doit être comprise avant de passer 
 - [ ] Page `RegisterPage.vue` : nom, email, téléphone, mot de passe
 - [ ] Ajouter les routes `/login` et `/register`
 - [ ] Ajouter le **guard** dans le routeur : redirection vers `/login` si l'utilisateur n'est pas connecté
-- [ ] Ajouter le bouton de déconnexion dans `ProfilePage.vue`
+- [ ] Ajouter le bouton de déconnexion dans la barre du haut de `ItemListPage.vue`
 - [ ] Test : inscription, déconnexion, reconnexion, puis tentative d'accès sans être connecté
 
 ---
@@ -80,11 +81,10 @@ On coche au fur et à mesure. Chaque étape doit être comprise avant de passer 
 
 - [ ] Ajouter 3 ou 4 annonces **à la main** dans la console Firestore (avec des URL d'images d'exemple)
 - [ ] `src/services/item.service.ts` : `listenItems()` (temps réel) et `getItem(id)`
-- [ ] `src/stores/item.store.ts` : la liste, les filtres et `mesAnnonces`
-- [ ] Composants `ItemCard.vue` et `StatusBadge.vue`
-- [ ] Page `ItemListPage.vue` : liste, segment Perdu/Trouvé, recherche, filtre par catégorie
-- [ ] Page `ItemDetailPage.vue` (route `/items/:id`) : photo, infos, bouton « Contacter »
-- [ ] Renommer et organiser les onglets : Annonces, Publier, Mes annonces, Profil
+- [ ] `src/stores/item.store.ts` : la liste de toutes les annonces, de la plus récente à la plus ancienne
+- [ ] Composant `ItemCard.vue`
+- [ ] Page `ItemListPage.vue` : la liste des annonces de tous les utilisateurs, avec un bouton **+** flottant (`ion-fab`) vers `/items/new`
+- [ ] Page `ItemDetailPage.vue` (route `/items/:id`) : photo, description, lieu, date, contact
 - [ ] Test : la liste se met à jour toute seule quand on modifie Firestore dans la console
 
 ---
@@ -100,10 +100,8 @@ On coche au fur et à mesure. Chaque étape doit être comprise avant de passer 
 - [ ] `npm install @capacitor/camera`, puis `npx cap sync`
 - [ ] `src/composables/useCamera.ts` : photo depuis la caméra ou la galerie
 - [ ] `src/services/upload.service.ts` : envoi à Cloudinary, qui renvoie l'URL
-- [ ] Compléter `item.service.ts` avec `addItem()`, `updateItem()`, `markResolved()` et `deleteItem()`
-- [ ] Page `ItemFormPage.vue` : type, titre, description, catégorie, lieu, date, photo, plus la validation
-- [ ] Page `MyItemsPage.vue` : modifier, supprimer, marquer comme résolu
-- [ ] Sur la fiche, afficher « Marquer résolu » seulement si l'utilisateur est l'auteur
+- [ ] Compléter `item.service.ts` avec `addItem()`
+- [ ] Page `ItemFormPage.vue` (route `/items/new`) : titre, description, catégorie, lieu, date, photo, plus la validation, puis retour à la liste
 - [ ] Test : publier une annonce avec photo et la voir apparaître dans la liste
 
 ---
@@ -118,16 +116,16 @@ On coche au fur et à mesure. Chaque étape doit être comprise avant de passer 
 **Android :**
 - [ ] `ionic build`
 - [ ] `npm install @capacitor/android`, puis `npx cap add android`
-- [ ] Console Firebase : ajouter une **application Android** avec le même `package-id`
-- [ ] Télécharger `google-services.json` et le placer dans `android/app/`
 - [ ] Lancer l'application sur le téléphone : `npx cap run android`
 
-**Notifications :**
-- [ ] `npm install @capacitor/push-notifications @capacitor/local-notifications`, puis `npx cap sync`
+**Notification locale :**
+- [ ] `npm install @capacitor/local-notifications`, puis `npx cap sync`
 - [ ] Vérifier la permission `POST_NOTIFICATIONS` dans `AndroidManifest.xml`
-- [ ] `src/services/notification.service.ts` : demander la permission et récupérer le token
-- [ ] Enregistrer le `fcmToken` dans `users/{uid}` à chaque connexion
-- [ ] Notification locale « Annonce publiée ✅ » après une publication
+- [ ] `src/services/notification.service.ts` : demander la permission, puis afficher « Annonce publiée ✅ » après une publication
+
+**(Bonus) Push FCM :**
+- [ ] Console Firebase : ajouter une **application Android** avec le même `package-id`, puis placer `google-services.json` dans `android/app/`
+- [ ] `npm install @capacitor/push-notifications`, récupérer le token et l'enregistrer dans `users/{uid}`
 - [ ] Test : envoyer un push depuis la console Firebase (Messaging, puis message de test avec le token)
 
 ---
@@ -138,10 +136,9 @@ On coche au fur et à mesure. Chaque étape doit être comprise avant de passer 
 - [ ] Redirection vers le login si l'utilisateur n'est pas connecté
 - [ ] Publication avec une photo prise à la caméra, puis une autre avec une photo de la galerie
 - [ ] Mise à jour en temps réel sur un 2ᵉ appareil
-- [ ] Filtres Perdu/Trouvé et catégorie
+- [ ] Un 2ᵉ utilisateur voit les annonces du 1ᵉʳ et peut ouvrir leur fiche
 - [ ] Un autre utilisateur ne peut pas modifier mon annonce
-- [ ] Le push envoyé depuis la console est bien reçu
-- [ ] Le passage en « Résolu » est visible dans la liste
+- [ ] La notification « Annonce publiée ✅ » s'affiche après la publication
 
 ---
 

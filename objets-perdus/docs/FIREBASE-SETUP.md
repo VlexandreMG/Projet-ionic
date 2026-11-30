@@ -82,11 +82,28 @@ Les règles **remplacent l'API** qu'on écrirait avec MySQL : ce sont elles qui 
 
 ## 3d. Activer l'authentification
 
-1. Menu de gauche : **« Sécurité »**, puis **« Authentication »**.
-2. **« Commencer »**.
-3. Onglet **Mode de connexion**, puis **Adresse e-mail/Mot de passe** : **Activer**, puis **Enregistrer**.
+**Le concept :** les règles disent « il faut être **connecté** pour lire les annonces ». Il faut donc activer le service qui gère les comptes, l'**accueil du bâtiment**. Le code du login est la partie de la personne A : ici, on l'active seulement.
 
-Le login est la partie de la personne A, mais il faut l'activer dès maintenant : sans connexion, les règles empêchent de lire les annonces.
+**À faire :**
+- [ ] Menu de gauche : **« Sécurité »** (flèche `>`), puis **« Authentication »**.
+- [ ] Cliquer sur **« Commencer »**.
+- [ ] Ouvrir l'onglet **« Mode de connexion »** (*Sign-in method*).
+- [ ] Cliquer sur **« Adresse e-mail/Mot de passe »**.
+- [ ] Activer **le premier interrupteur** (« Adresse e-mail/Mot de passe »). Laisser **désactivé** le second, « Lien envoyé par e-mail ».
+- [ ] Cliquer sur **« Enregistrer »**.
+
+**Résultat attendu :** dans la liste des fournisseurs, « Adresse e-mail/Mot de passe » a le statut **« Activé »**.
+
+### Bonus : créer un utilisateur de test
+
+Le login de la personne A n'existe pas encore. On crée donc un compte à la main pour les tests de la personne B :
+
+- [ ] Ouvrir l'onglet **« Utilisateurs »**, puis **« Ajouter un utilisateur »**.
+- [ ] Email : `test@test.com`. Mot de passe : au moins 6 caractères (par exemple `test1234`).
+- [ ] Cliquer sur **« Ajouter un utilisateur »**.
+- [ ] **Noter l'UID** affiché dans la colonne « UID de l'utilisateur » : UID de test = `____________________`
+
+Cet `uid` servira de `ownerId` dans les annonces de test ajoutées à la main dans Firestore.
 
 ---
 

@@ -53,7 +53,7 @@ La collection `items` n'a pas besoin d'être créée à la main : elle apparaît
 
 ---
 
-## 3c. Écrire les règles de sécurité
+## 3c. Écrire les règles de sécurité ✅ (fait)
 
 Dans Firestore, ouvrir l'onglet **Règles**, remplacer **tout** le contenu par ce qui suit, puis cliquer sur **Publier** :
 
@@ -83,7 +83,7 @@ Les règles **remplacent l'API** qu'on écrirait avec MySQL : ce sont elles qui 
 
 ---
 
-## 3d. Activer l'authentification
+## 3d. Activer l'authentification ✅ (fait)
 
 **Le concept :** les règles disent « il faut être **connecté** pour lire les annonces ». Il faut donc activer le service qui gère les comptes, l'**accueil du bâtiment**. Le code du login est la partie de la personne A : ici, on l'active seulement.
 
@@ -110,7 +110,7 @@ Cet `uid` servira de `ownerId` dans les annonces de test ajoutées à la main da
 
 ---
 
-## 3e. Récupérer la configuration de l'application Web
+## 3e. Récupérer la configuration de l'application Web ✅ (fait, application `objets-perdus-web`)
 
 1. Roue ⚙️ **Paramètres**, puis **Paramètres du projet**.
 2. Section **« Vos applications »** : cliquer sur l'icône **`</>`** (Web).
@@ -128,8 +128,13 @@ Ce bloc est **« l'adresse » de la base** : on va le copier dans le fichier `.e
 
 ---
 
-## Prochaine étape (dans le code)
+## Connexion dans le code ✅ (fait)
 
-- Créer le fichier `.env` avec les valeurs de `firebaseConfig`.
-- Ajouter `.env` dans `.gitignore`.
-- Créer `src/firebase/config.ts`.
+- [x] `.env` ajouté à `.gitignore` **avant** de créer le fichier
+- [x] Fichier `.env` créé à la racine de `objets-perdus/`
+- [x] `src/firebase/config.ts` créé (exporte `app`, `auth` et `db`)
+- [x] Connexion testée : authentification ✅, lecture Firestore ✅
+
+**Piège rencontré :** des virgules copiées depuis le bloc JavaScript à la fin des lignes du `.env` provoquaient l'erreur `auth/api-key-not-valid`. Un `.env` n'est pas du JavaScript : **pas de virgule, pas de guillemets, pas de `;`**. Après chaque modification du `.env`, il faut relancer `ionic serve`.
+
+**Pour le binôme :** `.env` ne passe pas par Git. Il faut l'envoyer **en privé**.

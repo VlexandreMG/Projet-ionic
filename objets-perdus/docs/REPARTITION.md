@@ -133,20 +133,33 @@ Phase 1 (ensemble)
 
 ## Organisation Git
 
+**Les branches :**
+```
+main                       ← version stable : on n'y touche qu'à la fin (APK rendu)
+ └── M83                   ← branche COMMUNE : la phase 1 s'y fait, et on y fusionne nos fonctionnalités
+      ├── feature/auth-formulaire   ← Personne A (créée à partir de M83)
+      └── feature/liste-photo       ← Personne B (créée à partir de M83)
+```
+
 ```bash
-# Une fois la phase 1 terminée et committée sur main :
+# Une fois la phase 1 terminée et poussée sur M83 :
+git checkout M83 && git pull
 git checkout -b feature/auth-formulaire    # Personne A
 git checkout -b feature/liste-photo        # Personne B
 
 # Régulièrement : récupérer le travail de l'autre
-git checkout main && git pull
-git checkout ma-branche && git merge main
+git checkout M83 && git pull
+git checkout ma-branche && git merge M83
 
-# Quand une fonctionnalité marche : la fusionner dans main
-git checkout main && git merge ma-branche && git push
+# Quand une fonctionnalité marche : la fusionner dans M83
+git checkout M83 && git pull && git merge ma-branche && git push
+
+# À la toute fin (projet terminé et testé) : M83 → main
+git checkout main && git merge M83 && git push
 ```
 
 **Règles :**
+- `main` n'est jamais modifié pendant le développement.
 - Faire des petits commits avec un message clair (`ajout page login`, `liste temps réel`).
 - Ne jamais committer `.env` (les clés Firebase et Cloudinary) : on se les envoie en privé.
 - Fusionner souvent, au moins une fois tous les 2 ou 3 jours, pour éviter les gros conflits.

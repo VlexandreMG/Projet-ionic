@@ -1,3 +1,6 @@
+# UID de l'user de test 
+Uqgq8TolkHcM5k5tHzuSQ88J3k62
+
 # Configuration de Firebase (console)
 
 Projet Firebase : **`objet-perdus`**, sur le **forfait Spark** (gratuit).

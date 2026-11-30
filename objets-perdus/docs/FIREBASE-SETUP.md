@@ -1,0 +1,115 @@
+# Configuration de Firebase (console)
+
+Projet Firebase : **`objet-perdus`**, sur le **forfait Spark** (gratuit).
+
+⚠️ Il n'y a **qu'un seul projet Firebase pour tout le binôme**. Celui qui l'a créé ajoute l'autre comme membre.
+
+---
+
+## Le concept
+
+Le **projet Firebase** est un bâtiment qui regroupe tous les services de l'application. Il ne stocke rien lui-même.
+
+```
+🏢 Projet Firebase « objet-perdus »
+├── 📦 Firestore         ← l'entrepôt : stocke les données (annonces, utilisateurs)
+├── 🔑 Authentication    ← l'accueil : vérifie qui entre (comptes, mots de passe)
+├── 🔔 Cloud Messaging   ← le service courrier : envoie les notifications
+└── ⚙️ Paramètres        ← l'adresse du bâtiment (firebaseConfig), les membres de l'équipe
+```
+
+---
+
+## 3a. Créer le projet ✅ (fait)
+
+1. Ouvrir https://console.firebase.google.com et se connecter avec un compte Google.
+2. **« Créer un projet »**, nom : `objet-perdus`.
+3. Assistance IA (Gemini) : facultative, on peut la désactiver.
+4. **Google Analytics : désactivé** (inutile pour le TP).
+5. **« Créer le projet »**, puis **Continuer**.
+
+**Résultat :** la page d'accueil du projet, avec le badge « Forfait Spark ».
+
+---
+
+## 3b. Créer la base Firestore ✅ (fait, emplacement `europe-west1`)
+
+À l'étape « Sauvegardes planifiées (facultatif) », ne rien cocher : c'est une option payante (Blaze). Cliquer directement sur **Créer**.
+
+1. Menu de gauche : **« Bases de données et stockage »**, puis **« Firestore »**.
+2. **« Créer une base de données »**.
+3. Édition : **Standard**.
+4. ID de la base : laisser **`(default)`**.
+5. **Emplacement : `europe-west1`** (ou une autre région européenne). ⚠️ Ce choix est **définitif**.
+6. **« Démarrer en mode production »** : personne ne peut lire ni écrire tant qu'on n'a pas écrit de règles.
+7. **« Créer »**.
+
+**Résultat :** une page Firestore avec les onglets **Données** (vide) et **Règles**.
+
+La collection `items` n'a pas besoin d'être créée à la main : elle apparaît toute seule quand on ajoute la première annonce.
+
+---
+
+## 3c. Écrire les règles de sécurité
+
+Dans Firestore, ouvrir l'onglet **Règles**, remplacer **tout** le contenu par ce qui suit, puis cliquer sur **Publier** :
+
+```
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /items/{id} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+                    && request.resource.data.ownerId == request.auth.uid;
+    }
+    match /users/{uid} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}
+```
+
+**Ce qu'elles veulent dire :**
+- Il faut **être connecté** pour lire les annonces.
+- On ne peut publier une annonce **qu'à son propre nom** (`ownerId` doit être son propre `uid`).
+- On ne peut modifier **que son propre profil** dans `users`.
+
+Les règles **remplacent l'API** qu'on écrirait avec MySQL : ce sont elles qui décident qui a le droit de lire ou d'écrire.
+
+---
+
+## 3d. Activer l'authentification
+
+1. Menu de gauche : **« Sécurité »**, puis **« Authentication »**.
+2. **« Commencer »**.
+3. Onglet **Mode de connexion**, puis **Adresse e-mail/Mot de passe** : **Activer**, puis **Enregistrer**.
+
+Le login est la partie de la personne A, mais il faut l'activer dès maintenant : sans connexion, les règles empêchent de lire les annonces.
+
+---
+
+## 3e. Récupérer la configuration de l'application Web
+
+1. Roue ⚙️ **Paramètres**, puis **Paramètres du projet**.
+2. Section **« Vos applications »** : cliquer sur l'icône **`</>`** (Web).
+3. Surnom : `objets-perdus-web`. **Ne pas** cocher *Firebase Hosting*. Cliquer sur **Enregistrer**.
+4. Firebase affiche le bloc `const firebaseConfig = { apiKey: ..., authDomain: ..., projectId: ..., ... }`.
+
+Ce bloc est **« l'adresse » de la base** : on va le copier dans le fichier `.env` du projet, et `src/firebase/config.ts` le lira.
+
+---
+
+## 3f. Ajouter le binôme comme membre
+
+1. Roue ⚙️, puis **Utilisateurs et autorisations**.
+2. **Ajouter un membre** : son adresse Gmail, avec le rôle **Éditeur** (ou Propriétaire).
+
+---
+
+## Prochaine étape (dans le code)
+
+- Créer le fichier `.env` avec les valeurs de `firebaseConfig`.
+- Ajouter `.env` dans `.gitignore`.
+- Créer `src/firebase/config.ts`.

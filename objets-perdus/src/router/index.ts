@@ -1,35 +1,13 @@
 import { createRouter, createWebHistory } from '@ionic/vue-router';
 import type { RouteRecordRaw } from 'vue-router';
 
-import TabsPage from '../views/TabsPage.vue';
-
 const routes: RouteRecordRaw[] = [
-  {
-    path: '/',
-    redirect: '/tabs/tab1',
-  },
-  {
-    path: '/tabs/',
-    component: TabsPage,
-    children: [
-      {
-        path: '',
-        redirect: '/tabs/tab1',
-      },
-      {
-        path: 'tab1',
-        component: () => import('@/views/Tab1Page.vue'),
-      },
-      {
-        path: 'tab2',
-        component: () => import('@/views/Tab2Page.vue'),
-      },
-      {
-        path: 'tab3',
-        component: () => import('@/views/Tab3Page.vue'),
-      },
-    ],
-  },
+  { path: '/', redirect: '/items' },
+  { path: '/login', component: () => import('@/views/LoginPage.vue') },
+  { path: '/register', component: () => import('@/views/RegisterPage.vue') },
+  { path: '/items', component: () => import('@/views/ItemListPage.vue') },
+  { path: '/items/new', component: () => import('@/views/ItemFormPage.vue') },
+  { path: '/items/:id', component: () => import('@/views/ItemDetailPage.vue') },
 ];
 
 const router = createRouter({

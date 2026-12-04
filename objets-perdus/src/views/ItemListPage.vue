@@ -1,15 +1,17 @@
 <script setup lang="ts">
 import {
   IonPage, IonHeader, IonToolbar, IonTitle, IonContent, IonButtons, IonButton,
-  IonSpinner, IonText, IonFab, IonFabButton, IonIcon,
+  IonSpinner, IonText, IonFab, IonFabButton, IonFabList, IonIcon,
 } from '@ionic/vue';
-import { add } from 'ionicons/icons';
+import { add, cameraOutline, imagesOutline, createOutline } from 'ionicons/icons';
+import { useRouter } from 'vue-router';
 import { ref, onMounted, onUnmounted } from 'vue';
 import type { Unsubscribe } from 'firebase/firestore';
 import type { Item } from '@/types/item';
 import { listenItems } from '@/services/item.service';
 import { logout } from '@/services/auth';
 import ItemCard from '@/components/ItemCard.vue';
+import { useCamera } from '@/composables/useCamera';
 
 // --- État de la page (personne B) ---
 const items = ref<Item[]>([]);
@@ -37,6 +39,25 @@ onUnmounted(() => {
   stop?.();
 });
 
+// --- Déclarer un objet : photo d'abord, puis le formulaire (B4 + B6) ---
+const router = useRouter();
+const { photo, erreur: erreurCamera, prendrePhoto, choisirPhoto, effacer } = useCamera();
+
+async function declarerAvecPhoto() {
+  await prendrePhoto();
+  if (photo.value) router.push('/items/new');   // seulement si une photo a été prise
+}
+
+async function declarerAvecGalerie() {
+  await choisirPhoto();
+  if (photo.value) router.push('/items/new');
+}
+
+function declarerSansPhoto() {
+  effacer();                                     // pas d'ancienne photo qui traîne
+  router.push('/items/new');
+}
+
 // --- Déconnexion (personne A, tâche A6) ---
 async function deconnexion() {
   await logout();
@@ -57,6 +78,11 @@ async function deconnexion() {
     </ion-header>
 
     <ion-content class="ion-padding">
+      <!-- Erreur de la caméra (B6) -->
+      <ion-text v-if="erreurCamera" color="danger">
+        <p>{{ erreurCamera }}</p>
+      </ion-text>
+
       <!-- 1. Chargement en cours -->
       <div v-if="chargement" class="ion-text-center ion-padding">
         <ion-spinner />
@@ -81,11 +107,22 @@ async function deconnexion() {
         />
       </template>
 
-      <!-- Bouton + flottant : ouvre le formulaire (personne A) -->
+      <!-- Bouton + flottant : ouvre un menu de 3 choix, puis le formulaire (personne A) -->
       <ion-fab slot="fixed" vertical="bottom" horizontal="end">
-        <ion-fab-button router-link="/items/new">
+        <ion-fab-button>
           <ion-icon :icon="add" />
         </ion-fab-button>
+        <ion-fab-list side="top">
+          <ion-fab-button color="light" title="Prendre une photo" @click="declarerAvecPhoto">
+            <ion-icon :icon="cameraOutline" />
+          </ion-fab-button>
+          <ion-fab-button color="light" title="Choisir dans la galerie" @click="declarerAvecGalerie">
+            <ion-icon :icon="imagesOutline" />
+          </ion-fab-button>
+          <ion-fab-button color="light" title="Sans photo" @click="declarerSansPhoto">
+            <ion-icon :icon="createOutline" />
+          </ion-fab-button>
+        </ion-fab-list>
       </ion-fab>
     </ion-content>
   </ion-page>

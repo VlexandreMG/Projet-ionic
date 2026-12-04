@@ -143,3 +143,53 @@ Le bouton de déconnexion de A était présent mais **cassé** :
   - [ ] Modifier un titre dans la console Firestore → la carte change toute seule
   - [ ] Cliquer sur une carte → l'URL devient `/items/<id>` (la fiche sera faite en B5)
   - [ ] Cliquer sur **+** → ouvre `/items/new`
+
+---
+
+## Mise à jour : déclarer un objet avec la caméra (B4 + B6)
+
+**Idée :** quand on déclare un objet perdu, on veut pouvoir **prendre sa photo tout de suite**. Le bouton **+** ouvre maintenant un petit menu de 3 choix :
+
+```
+        (📷)  Prendre une photo  → caméra   → formulaire (avec la photo)
+        (🖼️)  Galerie            → galerie  → formulaire (avec la photo)
+        (✏️)  Sans photo         →            formulaire (sans photo)
+        (+)   ← on appuie ici pour ouvrir le menu
+```
+
+### Le code
+```vue
+<ion-fab slot="fixed" vertical="bottom" horizontal="end">
+  <ion-fab-button><ion-icon :icon="add" /></ion-fab-button>
+  <ion-fab-list side="top">
+    <ion-fab-button color="light" @click="declarerAvecPhoto"><ion-icon :icon="cameraOutline" /></ion-fab-button>
+    <ion-fab-button color="light" @click="declarerAvecGalerie"><ion-icon :icon="imagesOutline" /></ion-fab-button>
+    <ion-fab-button color="light" @click="declarerSansPhoto"><ion-icon :icon="createOutline" /></ion-fab-button>
+  </ion-fab-list>
+</ion-fab>
+```
+| Élément | Rôle |
+|---|---|
+| `ion-fab-list side="top"` | Les petits boutons qui **sortent vers le haut** quand on appuie sur + |
+| `cameraOutline`, `imagesOutline`, `createOutline` | Icônes appareil photo, galerie, crayon |
+
+```ts
+async function declarerAvecPhoto() {
+  await prendrePhoto();
+  if (photo.value) router.push('/items/new');
+}
+function declarerSansPhoto() {
+  effacer();
+  router.push('/items/new');
+}
+```
+| Code | Rôle |
+|---|---|
+| `await prendrePhoto()` | Ouvre la caméra et attend |
+| `if (photo.value)` | On ne va au formulaire **que si une photo a été prise** (si l'utilisateur annule, on reste sur la liste) |
+| `router.push('/items/new')` | Ouvre le formulaire |
+| `effacer()` | « Sans photo » : on vide une éventuelle ancienne photo |
+
+Si la caméra ne s'ouvre pas, le message d'erreur de `useCamera` (`erreurCamera`) s'affiche en haut de la liste.
+
+Voir `B6-useCamera.md` pour la photo **partagée** entre la liste et le formulaire.

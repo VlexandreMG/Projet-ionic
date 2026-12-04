@@ -4,7 +4,9 @@
     <option name="autoReloadType" value="NONE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b4f4903c-2db5-4450-a006-6374e10c05ab" name="Changes" comment="" />
+    <list default="true" id="b4f4903c-2db5-4450-a006-6374e10c05ab" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -36,7 +38,7 @@
     "android.gradle.sync.needed": "true",
     "cf.first.check.clang-format": "false",
     "cidr.known.project.marker": "true",
-    "git-widget-placeholder": "M83",
+    "git-widget-placeholder": "feature/B7",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "/home/balou/S5/MrRojo/Projet-ionic/objets-perdus/android"
   }

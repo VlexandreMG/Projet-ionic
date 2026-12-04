@@ -1,5 +1,5 @@
 
-import { collection, query, orderBy, onSnapshot, type Unsubscribe } from 'firebase/firestore';
+import { collection, query, orderBy, onSnapshot, doc, getDoc, type Unsubscribe } from 'firebase/firestore';
 import { db } from '@/firebase/config';
 import type { Item } from '@/types/item';
 
@@ -19,4 +19,11 @@ export function listenItems(
       },
       (error) => onError?.(error),
     );
+}
+
+/** Lit UNE annonce. Renvoie null si elle n'existe pas. */
+export async function getItem(id: string): Promise<Item | null> {
+    const snap = await getDoc(doc(db, 'items', id));
+    if (!snap.exists()) return null;
+    return { id: snap.id, ...snap.data() } as Item;
 }

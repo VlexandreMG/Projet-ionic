@@ -9,6 +9,7 @@ export interface ItemInput {
   category: ItemCategory;
   location: string;
   date: string; 
+  imageUrl?: string;   // URL Cloudinary (B7), optionnelle
 }
 
 

@@ -12,7 +12,7 @@ export async function addItem(input: ItemInput): Promise<string> {
     category: input.category,
     location: input.location,
     date: Timestamp.fromDate(new Date(input.date)),
-    imageUrl: '',
+    imageUrl: input.imageUrl ?? '',
     ownerId: user.uid,
     ownerName: user.displayName ?? '',
     ownerContact: user.email ?? '',

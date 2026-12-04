@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { IonPage, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem, IonLabel } from '@ionic/vue';
+import { IonPage, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem, IonLabel , IonRouterOutlet, IonTabBar, IonTabButton,toastController} from '@ionic/vue';
 import { ref, onMounted, onUnmounted  } from 'vue';
 import type { Item } from '@/types/item';
 import { signInWithEmailAndPassword } from 'firebase/auth';
@@ -32,22 +32,20 @@ onMounted(async () => {
 onUnmounted(() => {
   stop?.();
 });
+
+async function deconnexion(){
+  await logout();
+  alert('Déconnexion réussie');
+}
 </script>
 
 <template>
   <ion-content>
   <ion-button @click="deconnexion">Déconnexion</ion-button>
 </ion-content>
-</template>
 
-<script setup lang="ts">
-import { IonPage, IonHeader, IonToolbar, IonTitle, IonContent , IonTabs, IonRouterOutlet, IonTabBar, IonTabButton,toastController} from '@ionic/vue';
-import {logout} from '@/services/auth';
-async function deconnexion(){
-  await logout();
-  alert('Déconnexion réussie');
-}
-</script>
+
+
   <ion-page>
     <ion-header>
       <ion-toolbar>
